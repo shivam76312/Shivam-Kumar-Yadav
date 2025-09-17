@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agro Vision 360</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #2e7d32;
+            --primary-light: #4caf50;
+            --primary-dark: #1b5e20;
+            --accent: #ffc107;
+            --text: #212121;
+            --text-light: #757575;
+            --background: #f5f5f5;
+            --white: #ffffff;
+            --shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            background-color: var(--background);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://placeholder-image-service.onrender.com/image/1600x900?prompt=Indian%20farmers%20working%20in%20wheat%20fields%20with%20green%20crops%20and%20blue%20sky&id=f28394a7-b711-4ac6-9558-343c67f9f24c');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.3;
+            filter: blur(5px);
+            z-index: -1;
+        }
+
+        /* Top Banner */
+        .top-banner {
+            background-color: var(--primary-dark);
+            color: var(--white);
+            padding: 8px 0;
+            overflow: hidden;
+            position: relative;
+            width: 100%;
+            font-weight: 600;
+            box-shadow: var(--shadow);
+            z-index: 100;
+        }
+
+        .scrolling-text {
+            white-space: nowrap;
+            animation: scroll 20s linear infinite;
+            display: inline-block;
+            padding-left: 100%;
+        }
+
+        @keyframes scroll {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-100%);
+            }
+        }
+
+        /* Header */
+        header {
+            background-color: var(--white);
+            box-shadow: var(--shadow);
+            padding: 1rem;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 99;
+        }
+
+        .site-title {
+            color: var(--primary);
+            font-size: 2.2rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .search-container {
+            display: flex;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 12px 16px;
+            border: 2px solid var(--primary-light);
+            border-radius: 4px 0 0 4px;
+            font-size: 1rem;
+        }
+
+        .search-button {
+            background-color: var(--primary);
+            color: var(--white);
+            border: none;
+            padding: 0 20px;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+
+        .search-button:hover {
+            background-color: var(--primary-dark);
+        }
+
+        /* Cart button */
+        .cart-button {
+            position: fixed;
+            top: 1rem;
+            right: 1rem;
+            background-color: var(--primary);
+            color: var(--white);
+            border: none;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            z-index: 100;
+            transition: var(--transition);
+        }
+
+        .cart-button:hover {
+            background-color: var(--primary-dark);
+            transform: scale(1.05);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: var(--accent);
+            color: var(--text);
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.8rem;
+        }
+
+        /* Products Grid */
+        main {
+            flex: 1;
+            padding: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .product-card {
+            background-color: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-bottom: 1px solid #eee;
+        }
+
+        .wheat-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: var(--accent);
+            color: var(--text);
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 0.8rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .product-info {
+            padding: 1rem;
+        }
+
+        .product-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-farmer {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-price {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .buy-button {
+            width: 100%;
+            padding: 10px;
+            background-color: var(--primary);
+            color: var(--white);
+            border: none;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .buy-button:hover {
+            background-color: var(--primary-dark);
+        }
+
+        /* Cart Sidebar */
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 100%;
+            max-width: 400px;
+            height: 100%;
+            background-color: var(--white);
+            box-shadow: -2px 0 10px rgba(0, 0, 0, 0.2);
+            z-index: 101;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-sidebar.open {
+            right: 0;
+        }
+
+        .cart-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .close-cart {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-light);
+        }
+
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1rem;
+        }
+
+        .cart-item {
+            display: flex;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .cart-item-image {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+
+        .cart-item-details {
+            flex: 1;
+            padding: 0 1rem;
+        }
+
+        .cart-item-name {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .cart-item-farmer {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+        }
+
+        .cart-item-price {
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .cart-item-controls {
+            display: flex;
+            align-items: center;
+            margin-top: 0.5rem;
+        }
+
+        .quantity-button {
+            width: 30px;
+            height: 30px;
+            background-color: #f0f0f0;
+            border: none;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .quantity-display {
+            margin: 0 10px;
+            font-weight: 600;
+        }
+
+        .remove-item {
+            margin-left: auto;
+            background: none;
+            border: none;
+            color: #f44336;
+            cursor: pointer;
+        }
+
+        .cart-footer {
+            padding: 1.5rem;
+            border-top: 1px solid #eee;
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .checkout-button {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--primary);
+            color: var(--white);
+            border: none;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .checkout-button:hover {
+            background-color: var(--primary-dark);
+        }
+
+        /* Overlay */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 100;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        .overlay.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Modals */
+        .modal {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.9);
+            background-color: var(--white);
+            border-radius: 8px;
+            padding: 2rem;
+            width: 90%;
+            max-width: 500px;
+            z-index: 102;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        .modal.open {
+            opacity: 1;
+            visibility: visible;
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .modal-header {
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-light);
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        .payment-options {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .payment-option {
+            flex: 1;
+            padding: 1rem;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .payment-option.selected {
+            border-color: var(--primary);
+            background-color: rgba(46, 125, 50, 0.1);
+        }
+
+        .payment-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .payment-details {
+            display: none;
+            margin-top: 1.5rem;
+        }
+
+        .payment-details.visible {
+            display: block;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .modal-button {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .modal-button.primary {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
+        .modal-button.secondary {
+            background-color: #f0f0f0;
+            color: var(--text);
+        }
+
+        .modal-button:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-dark);
+            color: var(--white);
+            padding: 12px 0;
+            overflow: hidden;
+            position: relative;
+            width: 100%;
+            font-weight: 600;
+            text-align: center;
+            margin-top: auto;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .site-title {
+                font-size: 1.8rem;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            
+            .cart-sidebar {
+                max-width: 100%;
+            }
+            
+            .modal {
+                width: 95%;
+                padding: 1.5rem;
+            }
+            
+            .payment-options {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .site-title {
+                font-size: 1.5rem;
+            }
+            
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .cart-button {
+                width: 50px;
+                height: 50px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Banner -->
+    <div class="top-banner" aria-label="Special announcement">
+        <div class="scrolling-text">🚜 Jai Jawan Jai Kisan 🚜</div>
+    </div>
+
+    <!-- Header -->
+    <header role="banner">
+        <h1 class="site-title">𝐀𝐠𝐫𝐨 𝐕𝐢𝐬𝐢𝐨𝐧 360 ™</h1>
+        <div class="search-container">
+            <input type="text" class="search-input" placeholder="Search products or farmers..." aria-label="Search products">
+            <button class="search-button" aria-label="Search">
+                <i class="fas fa-search"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Cart Button -->
+    <button class="cart-button" aria-label="Open cart">
+        <i class="fas fa-shopping-cart"></i>
+        <span class="cart-count">0</span>
+    </button>
+
+    <!-- Main Content -->
+    <main role="main">
+        <div class="products-grid" id="products-grid">
+            <!-- Products will be dynamically inserted here -->
+        </div>
+    </main>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" role="dialog" aria-labelledby="cart-title" aria-modal="true">
+        <div class="cart-header">
+            <h2 class="cart-title" id="cart-title">Your Cart</h2>
+            <button class="close-cart" aria-label="Close cart">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <!-- Cart items will be dynamically inserted here -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cart-total">₹0</span>
+            </div>
+            <button class="checkout-button" id="checkout-button">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <!-- Overlay -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Delivery Info Modal -->
+    <div class="modal" id="delivery-modal" role="dialog" aria-labelledby="delivery-modal-title" aria-modal="true">
+        <div class="modal-header">
+            <h2 class="modal-title" id="delivery-modal-title">Delivery Information</h2>
+            <button class="modal-close" aria-label="Close modal">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <form id="delivery-form">
+            <div class="form-group">
+                <label for="address" class="form-label">Full Address</label>
+                <textarea id="address" class="form-input" rows="4" required placeholder="Enter your complete delivery address"></textarea>
+            </div>
+            <div class="form-group">
+                <label for="phone" class="form-label">Phone Number</label>
+                <input type="tel" id="phone" class="form-input" required placeholder="Enter your phone number">
+            </div>
+            <div class="form-group">
+                <label for="email" class="form-label">Email Address</label>
+                <input type="email" id="email" class="form-input" required placeholder="Enter your email address">
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="modal-button secondary" id="cancel-delivery">Cancel</button>
+                <button type="submit" class="modal-button primary">Continue to Payment</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Payment Modal -->
+    <div class="modal" id="payment-modal" role="dialog" aria-labelledby="payment-modal-title" aria-modal="true">
+        <div class="modal-header">
+            <h2 class="modal-title" id="payment-modal-title">Payment Method</h2>
+            <button class="modal-close" aria-label="Close modal">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="payment-options">
+            <div class="payment-option" data-method="card">
+                <div class="payment-icon"><i class="fas fa-credit-card"></i></div>
+                <div>Credit/Debit Card</div>
+            </div>
+            <div class="payment-option" data-method="upi">
+                <div class="payment-icon"><i class="fas fa-mobile-alt"></i></div>
+                <div>UPI</div>
+            </div>
+            <div class="payment-option" data-method="cod">
+                <div class="payment-icon"><i class="fas fa-money-bill-wave"></i></div>
+                <div>Cash on Delivery</div>
+            </div>
+        </div>
+        
+        <div class="payment-details" id="card-details">
+            <div class="form-group">
+                <label for="card-number" class="form-label">Card Number</label>
+                <input type="text" id="card-number" class="form-input" placeholder="Enter card number">
+            </div>
+            <div class="form-group">
+                <label for="card-expiry" class="form-label">Expiry Date</label>
+                <input type="text" id="card-expiry" class="form-input" placeholder="MM/YY">
+            </div>
+            <div class="form-group">
+                <label for="card-cvv" class="form-label">CVV</label>
+                <input type="text" id="card-cvv" class="form-input" placeholder="CVV">
+            </div>
+        </div>
+        
+        <div class="payment-details" id="upi-details">
+            <div class="form-group">
+                <label for="upi-id" class="form-label">UPI ID</label>
+                <input type="text" id="upi-id" class="form-input" placeholder="Enter UPI ID">
+            </div>
+        </div>
+        
+        <div class="modal-actions">
+            <button type="button" class="modal-button secondary" id="cancel-payment">Cancel</button>
+            <button type="button" class="modal-button primary" id="pay-now" disabled>Pay Now</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer role="contentinfo">
+        <div class="scrolling-text">🌾 We donate 20% to hunger-stricken people in India & 20% to army widows 🌾</div>
+    </footer>
+
+    <script>
+        // Sample product data
+        const products = [
+            {
+                id: 1,
+                name: "Organic Wheat Flour",
+                price: 250,
+                farmer: "Rajesh Kumar",
+                image: "https://placeholder-image-service.onrender.com/image/400x300?prompt=Organic%20wheat%20flour%20in%20a%20cloth%20bag%20with%20wheat%20ears%20background&id=f28394a7-b711-4ac6-9558-343c67f9f24c",
+                isWheat: true
+            },
+            {
+                id: 2,
+                name: "Fresh Tomatoes",
+                price: 80,
+                farmer: "Suresh Patel",
+                image: "https://placeholder-image-service.onrender.com/image/400x300?prompt=Fresh%20red%20ripe%20tomatoes%20in%20a%20basket%20on%20a%20farm&id=f28394a7-b711-4ac6-9558-343c67f9f24c",
+                isWheat: false
+            },
+            {
+                id: 3,
+                name: "Pure Honey",
+                price: 500,
+                farmer: "Beekeeping Collective",
+                image: "https://placeholder-image-service.onrender.com/image/400x300?prompt=Glass%20jar%20of%20golden%20honey%20with%20honeycomb%20and%20bees&id=f28394a7-b711-4ac6-9558-343c67f9f24c",
+                isWheat: false
+            },
+            {
+                id: 4,
+                name: "Organic Brown Rice",
+                price: 120,
+                farmer: "Green Fields Co-op",
+                image: "https://placeholder-image-service.onrender.com/image/400x300?prompt=Organic%20brown%20rice%20in%20a%20bowl%20with%20rice%20plants%20in%20background&id=f28394a7-b711-4ac6-9558-343c67f9f24c",
+                isWheat: false
+            },
+            {
+                id: 5,
+                name: "Whole Wheat Grains",
+                price: 180,
+                farmer: "Mohan Singh",
+                image: "https://placeholder-image-service.onrender.com/image/400x300?prompt=Whole%20wheat%20grains%20spilling%20from%20a%20sack%20in%20a%20farm&id=f28394a7-b711-4ac6-9558-343c67f9f24c",
+                isWheat: true
+            },
+            {
+                id: 6,
+                name: "Fresh Potatoes",
+                price: 40,
+                farmer: "Village Farmers Group",
+                image: "https://placeholder-image-service.onrender.com/image/400x300?prompt=Freshly%20harvested%20potatoes%20in%20a%20basket%20with%20soil&id=f28394a7-b711-4ac6-9558-343c67f9f24c",
+                isWheat: false
+            },
+            {
+                id: 7,
+                name: "Organic Wheat Bread",
+                price: 80,
+                farmer: "Bakery Collective",
+                image: "https://placeholder-image-service.onrender.com/image/400x300?prompt=Freshly%20baked%20organic%20wheat%20bread%20on%20a%20wooden%20board&id=f28394a7-b711-4ac6-9558-343c67f9f24c",
+                isWheat: true
+            },
+            {
+                id: 8,
+                name: "Fresh Milk",
+                price: 60,
+                farmer: "Dairy Farmers Co-op",
+                image: "https://placeholder-image-service.onrender.com/image/400x300?prompt=Glass%20bottle%20of%20fresh%20milk%20with%20cows%20in%20the%20background&id=f28394a7-b711-4ac6-9558-343c67f9f24c",
+                isWheat: false
+            }
+        ];
+
+        // State management
+        let cart = [];
+        let filteredProducts = [...products];
+        let selectedPaymentMethod = null;
+
+        // DOM References
+        const productsGrid = document.getElementById('products-grid');
+        const cartButton = document.querySelector('.cart-button');
+        const cartCount = document.querySelector('.cart-count');
+        const cartSidebar = document.querySelector('.cart-sidebar');
+        const closeCart = document.querySelector('.close-cart');
+        const cartItems = document.getElementById('cart-items');
+        const cartTotal = document.getElementById('cart-total');
+        const checkoutButton = document.getElementById('checkout-button');
+        const overlay = document.getElementById('overlay');
+        const searchInput = document.querySelector('.search-input');
+        const searchBtn = document.querySelector('.search-button');
+        
+        // Modal elements
+        const deliveryModal = document.getElementById('delivery-modal');
+        const paymentModal = document.getElementById('payment-modal');
+        const deliveryForm = document.getElementById('delivery-form');
+        const cancelDelivery = document.getElementById('cancel-delivery');
+        const cancelPayment = document.getElementById('cancel-payment');
+        const payNow = document.getElementById('pay-now');
+        const paymentOptions = document.querySelectorAll('.payment-option');
+        const cardDetails = document.getElementById('card-details');
+        const upiDetails = document.getElementById('upi-details');
+
+        // Initialize the app
+        function init() {
+            renderProducts();
+            setupEventListeners();
+        }
+
+        // Render products to the grid
+        function renderProducts() {
+            productsGrid.innerHTML = '';
+            
+            filteredProducts.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card';
+                productCard.innerHTML = `
+                    <img src="${product.image}" alt="${product.name} from ${product.farmer}" class="product-image">
+                    ${product.isWheat ? '<div class="wheat-badge">Wheat Product</div>' : ''}
+                    <div class="product-info">
+                        <h3 class="product-name">${product.name}</h3>
+                        <p class="product-farmer">By: ${product.farmer}</p>
+                        <p class="product-price">₹${product.price}</p>
+                        <button class="buy-button" data-id="${product.id}">Add to Cart</button>
+                    </div>
+                `;
+                productsGrid.appendChild(productCard);
+            });
+            
+            // Add event listeners to buy buttons
+            document.querySelectorAll('.buy-button').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const productId = parseInt(e.target.getAttribute('data-id'));
+                    addToCart(productId);
+                });
+            });
+        }
+
+        // Setup all event listeners
+        function setupEventListeners() {
+            // Cart functionality
+            cartButton.addEventListener('click', openCart);
+            closeCart.addEventListener('click', closeCartSidebar);
+            overlay.addEventListener('click', () => {
+                closeCartSidebar();
+                closeModal(deliveryModal);
+                closeModal(paymentModal);
+            });
+            checkoutButton.addEventListener('click', openDeliveryModal);
+            
+            // Search functionality
+            searchBtn.addEventListener('click', filterProducts);
+            searchInput.addEventListener('keyup', (e) => {
+                if (e.key === 'Enter') {
+                    filterProducts();
+                }
+            });
+            
+            // Modal functionality
+            cancelDelivery.addEventListener('click', () => closeModal(deliveryModal));
+            cancelPayment.addEventListener('click', () => closeModal(paymentModal));
+            deliveryForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                closeModal(deliveryModal);
+                openPaymentModal();
+            });
+            
+            // Payment selection
+            paymentOptions.forEach(option => {
+                option.addEventListener('click', () => {
+                    selectPaymentMethod(option.getAttribute('data-method'));
+                });
+            });
+            
+            payNow.addEventListener('click', processPayment);
+        }
+
+        // Filter products based on search query
+        function filterProducts() {
+            const query = searchInput.value.toLowerCase().trim();
+            
+            if (query === '') {
+                filteredProducts = [...products];
+            } else {
+                filteredProducts = products.filter(product => 
+                    product.name.toLowerCase().includes(query) || 
+                    product.farmer.toLowerCase().includes(query)
+                );
+            }
+            
+            renderProducts();
+        }
+
+        // Add product to cart
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const existingItem = cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    ...product,
+                    quantity: 1
+                });
+            }
+            
+            updateCart();
+            showCartNotification();
+        }
+
+        // Update cart UI
+        function updateCart() {
+            // Update cart count
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartCount.textContent = totalItems;
+            
+            // Update cart items
+            cartItems.innerHTML = '';
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p class="empty-cart">Your cart is empty</p>';
+                checkoutButton.disabled = true;
+            } else {
+                checkoutButton.disabled = false;
+                
+                cart.forEach(item => {
+                    const cartItem = document.createElement('div');
+                    cartItem.className = 'cart-item';
+                    cartItem.innerHTML = `
+                        <img src="${item.image}" alt="${item.name}" class="cart-item-image">
+                        <div class="cart-item-details">
+                            <h3 class="cart-item-name">${item.name}</h3>
+                            <p class="cart-item-farmer">By: ${item.farmer}</p>
+                            <p class="cart-item-price">₹${item.price * item.quantity}</p>
+                            <div class="cart-item-controls">
+                                <button class="quantity-button decrease" data-id="${item.id}">-</button>
+                                <span class="quantity-display">${item.quantity}</span>
+                                <button class="quantity-button increase" data-id="${item.id}">+</button>
+                                <button class="remove-item" data-id="${item.id}" aria-label="Remove item">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    cartItems.appendChild(cartItem);
+                });
+                
+                // Add event listeners to quantity buttons
+                document.querySelectorAll('.quantity-button.increase').forEach(button => {
+                    button.addEventListener('click', (e) => {
+                        const id = parseInt(e.target.getAttribute('data-id'));
+                        updateQuantity(id, 1);
+                    });
+                });
+                
+                document.querySelectorAll('.quantity-button.decrease').forEach(button => {
+                    button.addEventListener('click', (e) => {
+                        const id = parseInt(e.target.getAttribute('data-id'));
+                        updateQuantity(id, -1);
+                    });
+                });
+                
+                document.querySelectorAll('.remove-item').forEach(button => {
+                    button.addEventListener('click', (e) => {
+                        const id = parseInt(e.target.getAttribute('data-id'));
+                        removeFromCart(id);
+                    });
+                });
+            }
+            
+            // Update total
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            cartTotal.textContent = `₹${total}`;
+        }
+
+        // Update item quantity in cart
+        function updateQuantity(productId, change) {
+            const item = cart.find(item => item.id === productId);
+            
+            if (item) {
+                item.quantity += change;
+                
+                if (item.quantity <= 0) {
+                    removeFromCart(productId);
+                } else {
+                    updateCart();
+                }
+            }
+        }
+
+        // Remove item from cart
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCart();
+        }
+
+        // Show add to cart notification
+        function showCartNotification() {
+            cartButton.classList.add('pulse');
+            setTimeout(() => {
+                cartButton.classList.remove('pulse');
+            }, 500);
+        }
+
+        // Open cart sidebar
+        function openCart() {
+            cartSidebar.classList.add('open');
+            overlay.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Close cart sidebar
+        function closeCartSidebar() {
+            cartSidebar.classList.remove('open');
+            overlay.classList.remove('open');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Open delivery modal
+        function openDeliveryModal() {
+            closeCartSidebar();
+            openModal(deliveryModal);
+        }
+
+        // Open payment modal
+        function openPaymentModal() {
+            openModal(paymentModal);
+            selectedPaymentMethod = null;
+            payNow.disabled = true;
+            
+            // Reset payment option selections
+            paymentOptions.forEach(option => {
+                option.classList.remove('selected');
+            });
+            
+            // Hide all payment details
+            cardDetails.classList.remove('visible');
+            upiDetails.classList.remove('visible');
+        }
+
+        // Select payment method
+        function selectPaymentMethod(method) {
+            selectedPaymentMethod = method;
+            
+            // Update UI
+            paymentOptions.forEach(option => {
+                if (option.getAttribute('data-method') === method) {
+                    option.classList.add('selected');
+                } else {
+                    option.classList.remove('selected');
+                }
+            });
+            
+            // Show relevant payment details
+            if (method === 'card') {
+                cardDetails.classList.add('visible');
+                upiDetails.classList.remove('visible');
+            } else if (method === 'upi') {
+                cardDetails.classList.remove('visible');
+                upiDetails.classList.add('visible');
+            } else {
+                cardDetails.classList.remove('visible');
+                upiDetails.classList.remove('visible');
+            }
+            
+            // Enable pay now button
+            payNow.disabled = false;
+        }
+
+        // Process payment
+        function processPayment() {
+            alert('Thank you for your order! It has been successfully placed.');
+            cart = [];
+            updateCart();
+            closeModal(paymentModal);
+        }
+
+        // Open modal
+        function openModal(modal) {
+            modal.classList.add('open');
+            overlay.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Close modal
+        function closeModal(modal) {
+            modal.classList.remove('open');
+            overlay.classList.remove('open');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Initialize the app when DOM is loaded
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
